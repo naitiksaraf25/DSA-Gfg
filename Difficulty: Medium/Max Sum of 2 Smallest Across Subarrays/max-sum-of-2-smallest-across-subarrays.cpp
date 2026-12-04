@@ -1,20 +1,27 @@
 class Solution {
-  public:
-    int maxSum(vector<int> &arr) {
-        // code here
+public:
+    int maxSum(vector<int>& arr) {
         int n = arr.size();
-        int curr = 0;
-        int sum = INT_MIN;
+        stack<int> st;
         int maxi = 0;
-        for(int i=0;i<n-1;i++)
-        {
-            curr = arr[i]+arr[i+1];
-            if(curr>sum)
-            {
-                sum = curr;
-                maxi = max(maxi,sum);
+        for (int i = 0; i < n; i++) {
+            while (!st.empty() && st.top() >= arr[i]) {
+                int topVal = st.top();
+                st.pop();
+                maxi = max(maxi, topVal + arr[i]);
+
+                if (!st.empty()) {
+                    maxi = max(maxi, topVal + st.top());
+                }
             }
+            st.push(arr[i]);
         }
+        while (st.size() > 1) {
+            int topVal = st.top();
+            st.pop();
+            maxi = max(maxi, topVal + st.top());
+        }
+
         return maxi;
     }
 };
